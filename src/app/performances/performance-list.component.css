@@ -4,7 +4,8 @@ thead th{
 
 td {
     height: 60px;
-    vertical-align: middle;
+    vertical-align: top;
+    padding-top: 13px;
 }
 
 .form-check-input{

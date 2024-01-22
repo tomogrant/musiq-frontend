@@ -17,6 +17,8 @@ import { PerformanceService } from "../performances/performance.service";
 export class DjListComponent implements OnInit{
     pageTitle = 'Artists';
 
+    filePath = 'assets/images/pencil.png'
+
     defaultInputFieldColour = '#ed9fed';
     errorInputFieldColour = 'rosybrown';
 

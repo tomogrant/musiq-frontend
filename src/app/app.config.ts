@@ -10,12 +10,12 @@ import { provideAnimations } from '@angular/platform-browser/animations';
 
 export const appConfig: ApplicationConfig = {
   providers: 
-  [provideRouter([{
-            path: 'home', component: HomeComponent
-        },
+  [provideRouter([
+        { path: 'home', component: HomeComponent},
         { path: 'reviews', component: ReviewListComponent },
-        { path: 'performances', component: PerformanceListComponent },
-        { path: 'djs', component: DjListComponent },
-        { path: '**', component: HomeComponent }]),
+        { path: 'festivals', component: PerformanceListComponent },
+        { path: 'artists', component: DjListComponent },
+        { path: '**', component: HomeComponent }
+    ]),
     provideHttpClient(withFetch()), provideAnimations(), provideAnimations()]
 };

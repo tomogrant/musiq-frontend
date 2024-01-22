@@ -5,9 +5,8 @@
 
     <div class='card-body'>
       <div class='row'>
-        <div class='col-md-1' style="padding-top: 5px">&nbsp;&nbsp;Filter by:</div>
-        <div class='col-md-2'>
-          <input type='text' class="form-control"  style="vertical-align: top;" [ngStyle]="{'background-color': defaultInputFieldColour}"
+        <div class='col-md-3'>
+          <input type='text' class="form-control" placeholder = 'Filter by...' [ngStyle]="{'background-color': defaultInputFieldColour}"
           [(ngModel)]="listFilter"/><!--Two-way binding; DOM <-> component-->
         </div>
       </div>
@@ -46,16 +45,6 @@
                     </select>
                   </ng-container>
 
-                  <!-- <ng-container *ngIf="review.editMode">
-                    <mat-form-field>
-                      <mat-select class='dropdown' [(ngModel)]="inputPerformanceId">
-                        @for (performance of performances; track performance) {d
-                          <mat-option [value]="performance.id">{{performance.id + ": " + performance.name}}</mat-option>
-                        }
-                      </mat-select>
-                    </mat-form-field> 
-                  </ng-container> -->
-
                 <!--REVIEW TITLE-->
                 </td>
                 <td [style.width.px]="250">
@@ -87,7 +76,7 @@
                   width = '26' 
                   style = 'cursor: pointer' 
                   title="Submit" 
-                  src="assets/images/blacktick.png">
+                  src="assets\images\blacktick.png">
 
                   <span *ngIf ='review.editMode' 
                   style = 'padding-left: 7px;'

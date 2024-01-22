@@ -28,6 +28,7 @@ export class PerformanceListComponent implements OnInit{
     filteredPerformances: IPerformance[] = [];
 
     djs: IDj[] = [];
+    filteredDjs: IDj[] = [];
 
     errorMessage: string = 'Error encountered.';
 
@@ -49,13 +50,24 @@ export class PerformanceListComponent implements OnInit{
         this.filteredPerformances = this.performFilter(filterString);//sets filteredPerformances array based on realtime input
     }
 
+    //DJ list filter logic
+    private _listFilterDjs: string = '';
+    get listFilterDjs(): string{
+        return this._listFilterDjs;
+    }
+
+    set listFilterDjs(filterString: string){
+        this._listFilterDjs = filterString;
+        this.filteredDjs = this.performFilterDjs(filterString);
+    }
+
     ngOnInit(): void {
         this.displayPerformances(); 
     }
 
     checkBoxClicked(performanceId: number, djId: number): void {
         this.inputDjs = this.filteredPerformances[performanceId].djIds;
-        console.log("ID passed to checkboxClicked: " + djId);
+
         if (this.inputDjs.includes(djId)){
             const index = this.inputDjs.indexOf(djId);
             this.inputDjs.splice(index, 1);
@@ -106,6 +118,7 @@ export class PerformanceListComponent implements OnInit{
         this.djService.getDjs().subscribe({
             next: receivedDjs => {
                 this.djs = receivedDjs;
+                this.filteredDjs = this.djs;
             },
             error: error => this.errorMessage = error
         });
@@ -118,6 +131,15 @@ export class PerformanceListComponent implements OnInit{
             performance.id.toString().includes(input) ||
             performance.name.toLocaleLowerCase().includes(input) ||
             performance.genre.toLocaleLowerCase().includes(input)
+            );
+    }
+
+    performFilterDjs(input: string): IDj[]{
+        input = input.toLocaleLowerCase();
+        return this.djs.filter(
+            (dj: IDj) => 
+            dj.id.toString().includes(input) ||
+            dj.name.toLocaleLowerCase().includes(input)
             );
     }
 
