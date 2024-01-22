@@ -1,0 +1,27 @@
+.bg-light {
+    background-color: purple !important;
+
+}    
+
+.nav-link.active {
+    background-color: rgb(71, 0, 71);
+    border-color: black;
+}
+
+.nav-link{
+    color: black;
+    font-size:larger;
+    font-weight: bold;
+}
+
+.container{
+    color: purple;
+}
+
+body { 
+    background-image: url(../assets/images/festival6.jpg);
+    background-size: cover;
+    background-attachment: fixed;
+  }
+
+  

@@ -1,0 +1,8 @@
+thead th{
+    color: purple;
+}
+
+td {
+    height: 60px;
+    vertical-align: middle;
+}

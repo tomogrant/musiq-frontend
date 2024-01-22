@@ -1,0 +1,17 @@
+img{
+    margin: auto;
+    display: block;
+}
+
+.card-body{
+    background-color: white;
+    border-color: black;
+    border-radius: 30px;
+    border-width: thick;
+    
+}
+
+h1{
+    text-align: center;
+}
+

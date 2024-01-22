@@ -1,0 +1,107 @@
+<div class='card'>
+    <div class='card-header'>
+      {{pageTitle}}
+    </div>
+
+    <div class='card-body'>
+      <div class='row'>
+        <div class='col-md-1' style="padding-top: 5px">&nbsp;&nbsp;Filter by:</div>
+        <div class='col-md-2'>
+          <input type='text' class="form-control" [ngStyle]="{'background-color': defaultInputFieldColour}"
+          [(ngModel)]="listFilter"/><!--Two-way binding; DOM <-> component-->
+        </div>
+      </div>
+
+      <div class='row'>
+        <div class='col-md-6'>
+          <h4>&nbsp;</h4>
+        </div>
+      </div>
+
+      <div class='table-responsive'>
+
+        <table class='table'>
+          <thead>
+            <tr>
+              <th>Artist ID</th>
+              <th>Name</th>
+              <th>Genre</th>
+              <th>Festivals</th>
+              <th>Edit</th>
+              <th>Delete</th>
+            </tr>
+            <tr *ngFor="let dj of filteredDjs, let i = index">
+
+                <td [style.width.px]="80">{{dj.id}}</td>
+
+                <!--DJ NAME-->
+                <td [style.width.px]="150">
+                  <span *ngIf="!dj.editMode"><b>{{dj.name}}</b></span>
+                  <input *ngIf="dj.editMode" [(ngModel)] = 'inputName' type="text" class="form-control" [ngStyle]="{'background-color': (inputName == '') ? errorInputFieldColour : defaultInputFieldColour}"/>
+                </td>
+
+                <!--DJ GENRE-->
+                <td [style.width.px]="100">
+                  <span *ngIf="!dj.editMode">{{dj.genre}}</span>
+                  <input *ngIf="dj.editMode" [(ngModel)] = 'inputGenre' type="text" class="form-control" [ngStyle]="{'background-color': (inputGenre == '') ? errorInputFieldColour : defaultInputFieldColour}"/>
+                </td>
+
+                <!--DJ PERFORMANCES-->
+                <td [style.width.px]="400">
+                    <span>{{getPerformanceNames(i)}}</span>
+                  </td>                
+
+                <!--EDIT DJ-->
+                <td [style.width.px]="85">
+                  <img *ngIf ='!dj.editMode' 
+                  (click)='setEditable(i)' 
+                  width = '25' 
+                  style = 'cursor: pointer' 
+                  title="Edit" 
+                  src="../../assets/images/pencil.png">
+
+                  
+                  <img *ngIf ='dj.editMode' 
+                  (click)='submitEdit(i)'
+                  width = '26' 
+                  style = 'cursor: pointer' 
+                  title="Submit" 
+                  src="../../assets/images/blacktick.png">
+
+                  <span *ngIf ='dj.editMode' 
+                  style = 'padding-left: 7px;'
+                  ></span>
+
+                  <img *ngIf ='dj.editMode' 
+                  (click)='setEditModeFalse()' 
+                  width = '20'
+                  style = 'cursor: pointer' 
+                  title="Cancel" 
+                  src="../../assets/images/blackx.png">
+                </td>
+
+                <!--DELETE DJ-->
+                <td [style.width.px]="75">
+                  <app-delete-dj [djId]="dj.id"></app-delete-dj>
+                </td>
+            </tr>
+
+            <tr>
+              <th>
+                <button class='btn btn-primary' (click)="postDj()">
+                        Post new
+                </button>
+              </th>
+              <th></th>
+              <th></th>
+              <th></th>
+              <th></th>           
+            </tr>
+
+          </thead> 
+          <tbody>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>

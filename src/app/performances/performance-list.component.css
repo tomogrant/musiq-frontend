@@ -1,0 +1,13 @@
+thead th{
+    color: purple;
+}
+
+td {
+    height: 60px;
+    vertical-align: middle;
+}
+
+.form-check-input{
+    background-color: purple;
+    border-color: rgb(71, 0, 71)
+}
