@@ -19,6 +19,8 @@ styleUrls: ['./performance-list.component.css']
 export class PerformanceListComponent implements OnInit{
     pageTitle = 'Festivals';
 
+    genres = ['Pop', 'Rock', 'Metal', 'Rap', 'Folk', 'Electronica', 'Dance', 'Soul', 'Jazz', 'Classical', 'Mixed'];
+
     defaultInputFieldColour = '#ed9fed';
     errorInputFieldColour = 'rosybrown';
 

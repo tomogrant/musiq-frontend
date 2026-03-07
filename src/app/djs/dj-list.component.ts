@@ -17,6 +17,8 @@ import { PerformanceService } from "../performances/performance.service";
 export class DjListComponent implements OnInit{
     pageTitle = 'Artists';
 
+    genres = ['Pop', 'Rock', 'Metal', 'Rap', 'Folk', 'Electronica', 'Dance', 'Soul', 'Jazz', 'Classical', 'Mixed'];
+
     filePath = 'assets/images/pencil.png'
 
     defaultInputFieldColour = '#ed9fed';

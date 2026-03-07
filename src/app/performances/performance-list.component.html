@@ -33,20 +33,25 @@
             <tr *ngFor="let performance of filteredPerformances, let i = index">
 
               <!--ID-->
-                <td [style.width.px]="125">{{performance.id}}</td>
+                <td [style.width.px]="100">{{performance.id}}</td>
 
                 <!--PERFORMANCE NAME-->
-                <td [style.width.px]="200">
+                <td [style.width.px]="150">
                   <span *ngIf="!performance.editMode"><b>{{performance.name}}</b></span>
                   <input *ngIf="performance.editMode" [(ngModel)] = 'inputName' type="text" class="form-control" [ngStyle]="{'background-color': (inputName == '') ? errorInputFieldColour : defaultInputFieldColour}"/>
                 </td>
 
                 <!--PERFORMANCE GENRE-->
-                <td [style.width.px]="150">
+                <td [style.width.px]="100">
                   <span *ngIf="!performance.editMode">{{performance.genre}}</span>
-                  <input *ngIf="performance.editMode" [(ngModel)] = 'inputGenre' type="text" class="form-control" [ngStyle]="{'background-color': (inputGenre == '') ? errorInputFieldColour : defaultInputFieldColour}"/>
-                </td>
+                  <ng-container *ngIf="performance.editMode">
+                    <select class="form-select" [(ngModel)]="inputGenre" [ngStyle]="{'background-color': defaultInputFieldColour}">
+                      <option *ngFor='let genre of genres' [value]="genre">{{genre}}</option>
+                    </select>
+                  </ng-container>
 
+
+                
                 <!--PERFORMANCE DJS-->
                 <td [style.width.px]="400">
                     <span *ngIf="!performance.editMode">{{getDjNames(i)}}</span>

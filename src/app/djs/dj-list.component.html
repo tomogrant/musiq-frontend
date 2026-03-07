@@ -31,7 +31,7 @@
             </tr>
             <tr *ngFor="let dj of filteredDjs, let i = index">
 
-                <td [style.width.px]="80">{{dj.id}}</td>
+                <td [style.width.px]="100">{{dj.id}}</td>
 
                 <!--DJ NAME-->
                 <td [style.width.px]="150">
@@ -40,10 +40,19 @@
                 </td>
 
                 <!--DJ GENRE-->
-                <td [style.width.px]="100">
+                <!-- <td [style.width.px]="100">
                   <span *ngIf="!dj.editMode">{{dj.genre}}</span>
                   <input *ngIf="dj.editMode" [(ngModel)] = 'inputGenre' type="text" class="form-control" [ngStyle]="{'background-color': (inputGenre == '') ? errorInputFieldColour : defaultInputFieldColour}"/>
-                </td>
+                </td> -->
+
+                <!--DJ GENRE-->
+                <td [style.width.px]="150">
+                  <span *ngIf="!dj.editMode">{{dj.genre}}</span>
+                  <ng-container *ngIf="dj.editMode">
+                    <select class="form-select" [(ngModel)]="inputGenre" [ngStyle]="{'background-color': defaultInputFieldColour}">
+                      <option *ngFor='let genre of genres' [value]="genre">{{genre}}</option>
+                    </select>
+                  </ng-container>
 
                 <!--DJ PERFORMANCES-->
                 <td [style.width.px]="400">
